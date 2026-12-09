@@ -411,9 +411,59 @@ inject:
           position: relative;
           z-index: 1;
         }
+
+        /* 导航栏主题切换按钮（太阳/月亮图标 + 文字） */
+        #theme-toggle {
+          margin-left: 14px;
+        }
+        #theme-toggle i {
+          font-size: 1.1em;
+        }
+        #theme-toggle span {
+          margin-left: 5px;
+        }
+        #theme-toggle i::before {
+          content: '\f185';
+        }
+        #theme-toggle .theme-toggle-night {
+          display: none;
+        }
+        [data-theme='light'] #theme-toggle i::before {
+          content: '\f186';
+        }
+        [data-theme='light'] #theme-toggle .theme-toggle-day {
+          display: none;
+        }
+        [data-theme='light'] #theme-toggle .theme-toggle-night {
+          display: inline;
+        }
       </style>
   bottom:
     - <script src="/js/ros-particles.js"></script>
+    - |
+      <script>
+        (function () {
+          function insertThemeToggle() {
+            var menus = document.getElementById('menus');
+            var toggleMenu = document.getElementById('toggle-menu');
+            if (!menus || document.getElementById('theme-toggle')) return;
+            var a = document.createElement('a');
+            a.id = 'theme-toggle';
+            a.className = 'site-page';
+            a.href = 'javascript:void(0);';
+            a.title = '切换主题';
+            a.innerHTML = '<i class="fas fa-sun fa-fw"></i><span class="theme-toggle-day">白天</span><span class="theme-toggle-night">夜间</span>';
+            menus.insertBefore(a, toggleMenu);
+          }
+          document.addEventListener('DOMContentLoaded', insertThemeToggle);
+          document.addEventListener('click', function (e) {
+            if (e.target.closest('#theme-toggle')) {
+              var dm = document.querySelector('#rightside #darkmode');
+              if (dm) dm.click();
+            }
+          });
+        })();
+      </script>
 
 # --------------------------------------
 # Share System
@@ -612,6 +662,14 @@ preloader:
 # --------------------------------------
 # Font Settings
 # --------------------------------------
+
+# 正文字体大小（主题默认 14px 偏小，放大到 16px 阅读更舒适）
+# 代码字体稍小一号，保持与正文的层级对比
+font:
+  global_font_size: 16px
+  code_font_size: 15px
+  font_family:
+  code_font_family:
 
 global_font:
   enable: false
