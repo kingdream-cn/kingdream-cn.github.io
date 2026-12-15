@@ -392,6 +392,11 @@ inject:
           font-family: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'Georgia', 'Times New Roman', '宋体', serif;
         }
 
+        /* 深色模式正文文字加深，提升可读性 */
+        [data-theme='dark'] #post .post-content {
+          color: rgba(255, 255, 255, 0.9);
+        }
+
         /* 移除首页头部蓝色背景，使用粒子背景 */
         #page-header.full_page {
           background: transparent !important;
