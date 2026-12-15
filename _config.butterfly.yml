@@ -270,8 +270,8 @@ translate:
 
 readmode: true
 
-# 首次访问时的默认配色：dark / light（仍可通过右下角按钮切换）
-display_mode: dark
+# 首次访问时的默认配色：light / dark（默认白色，可通过导航栏按钮切换）
+display_mode: light
 
 darkmode:
   enable: true
@@ -441,6 +441,11 @@ inject:
         }
         [data-theme='light'] #theme-toggle .theme-toggle-night {
           display: inline;
+        }
+
+        /* 浅色主题下加深正文字体颜色，提升阅读对比度 */
+        [data-theme='light'] #article-container {
+          color: #1f1f1f;
         }
       </style>
   bottom:
