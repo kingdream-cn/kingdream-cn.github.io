@@ -1,5 +1,54 @@
 extends includes/layout.pug
 
 block content
+  if page.current === 1
+    - const topCategories = site.categories.toArray().filter(c => !c.parent).sort((a, b) => b.length - a.length)
+    - const hotTags = site.tags.toArray().sort((a, b) => b.length - a.length).slice(0, 8)
+    section#home-overview.kd-overview
+      .kd-profile-row
+        .kd-profile-main
+          a.kd-avatar-link(href=url_for('/about/') title=config.author)
+            img.kd-avatar(src=url_for(theme.avatar.img) alt=config.author width="64" height="64" loading="eager" decoding="async" onerror="this.onerror=null;this.src='/img/avatar-fallback.png'")
+          .kd-profile-text
+            .kd-name-line
+              h1.kd-author-name= config.author
+              span.kd-author-subtitle= theme.aside.card_author.description || config.subtitle
+            if theme.aside.card_announcement && theme.aside.card_announcement.content
+              p.kd-author-bio!= theme.aside.card_announcement.content
+        .kd-profile-side
+          .kd-stats
+            a.kd-stat-item(href=url_for('/archives/'))
+              span.kd-stat-num= site.posts.length
+              span.kd-stat-label 文章
+            a.kd-stat-item(href=url_for('/categories/'))
+              span.kd-stat-num= site.categories.length
+              span.kd-stat-label 分类
+            a.kd-stat-item(href=url_for('/tags/'))
+              span.kd-stat-num= site.tags.length
+              span.kd-stat-label 标签
+          .kd-social-actions
+            if theme.aside.card_author.button && theme.aside.card_author.button.enable
+              a.kd-btn-primary(href=url_for(theme.aside.card_author.button.link) target="_blank" rel="noopener noreferrer")
+                i(class=theme.aside.card_author.button.icon)
+                span GitHub
+            button.kd-btn-ghost.kd-copy-email(type="button" data-email="2730970347@qq.com" title="点击复制邮箱：2730970347@qq.com")
+              i.fas.fa-envelope
+              span Email
+      != blog_heatmap()
+      .kd-filter-bar
+        .kd-filter-group
+          a.kd-pill.is-active(href=url_for('/'))
+            span 全部
+            em= site.posts.length
+          a.kd-pill(href=url_for('/tech/'))
+            span 技术
+            em= (topCategories.find(c => c.name === '技术') || { length: 0 }).length
+          a.kd-pill(href=url_for('/life/'))
+            span 生活
+            em= (topCategories.find(c => c.name === '生活') || { length: 0 }).length
+        if hotTags.length
+          .kd-tags-inline
+            each tag in hotTags
+              a.kd-tag-chip(href=url_for(tag.path))= '#' + tag.name
   include ./includes/mixins/indexPostUI.pug
   +indexPostUI
