@@ -11,7 +11,7 @@ categories:
   - 技术
 keywords: 计算机视觉, 图像分类, 目标检测, 语义分割, 实例分割, 图像重构, 深度学习
 description: 把计算机视觉最核心的四类骨干任务（分类、检测、分割、重构）用大白话讲清，附 3 个可动手的交互演示，帮你在业务里快速判断该用哪种。
-cover: '/img/cv-four-backbone-tasks-cover.jpg'
+cover: '/img/posts/cv-four-backbone-tasks/cover.jpg'
 abbrlink: 29085
 date: 2026-10-24 10:00:00
 updated: 2026-10-24 10:00:00

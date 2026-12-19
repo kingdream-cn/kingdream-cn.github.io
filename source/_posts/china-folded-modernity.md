@@ -7,7 +7,7 @@ tags:
 categories:
   - 生活
 description: 两个三分钟，一个在电脑前用AI写实验报告，一个在炒锅前看母亲切菜。一个国家大到可以同时装下硅谷和麦田，这不是落后，这是现代的纵深。
-cover: '/img/china-folded-cover.jpg'
+cover: '/img/posts/china-folded-modernity/cover.jpg'
 abbrlink: 73502
 date: 2026-10-09 14:00:00
 updated: 2026-10-09 14:00:00

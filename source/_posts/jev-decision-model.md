@@ -10,7 +10,7 @@ tags:
 categories:
   - 技术
 description: 一个不会聊天、不写代码的模型为什么能刷屏 AI 圈？用大白话讲清 Jev 是什么、怎么用、为什么又快又便宜，以及它对具身智能意味着什么。
-cover: '/img/jev-cover.jpg'
+cover: '/img/posts/jev-decision-model/cover.jpg'
 abbrlink: 51328
 date: 2026-09-22 21:00:00
 updated: 2026-09-22 21:00:00
