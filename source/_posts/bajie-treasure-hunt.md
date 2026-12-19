@@ -12,7 +12,7 @@ categories:
   - 机器人开发
 description: '八界杯决赛，我们让八界陪孩子玩了一场寻宝。聊聊我为什么从原厂 SDK 转去试 ROS，又为什么回到 SDK，以及一顶针织帽给我的启发。'
 keywords: 八界, 家庭寻宝, 机械臂, ROS, SDK, 具身智能, 比赛复盘
-cover: /img/posts/bajie-treasure-hunt/cover.jpg
+cover: /img/posts/bajie-treasure-hunt/cover.webp
 abbrlink: 64021
 date: 2026-12-15 10:00:00
 updated: 2026-12-16 10:00:00
