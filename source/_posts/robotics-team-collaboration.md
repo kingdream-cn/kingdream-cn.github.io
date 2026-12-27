@@ -11,7 +11,7 @@ categories:
   - 机器人开发
 keywords: 机器人开发, Git协作, PR规范, AGENTS.md, MoveIt 2, 钉钉AI表格, 项目管理
 description: 结合机器人小团队真机联调常见的协作问题，整理一套够用又不折腾人的做法：参考 MoveIt 2 的代码最小规则、AGENTS.md 约束和防文档爆炸，以及用钉钉 AI 表格管任务进度的上手步骤。
-cover: /img/posts/robotics-team-collaboration/cover.png
+cover: /img/posts/robotics-team-collaboration/cover.webp
 abbrlink: 58312
 date: 2026-12-19 10:00:00
 updated: 2026-12-19 10:00:00
